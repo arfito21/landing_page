@@ -12,7 +12,7 @@
 
 export const API_BASE =
   import.meta.env.VITE_API_BASE_URL ||
-  'https://api.landing-page.superpari.co.id/api/v1'
+  'http://11.1.1.5:7006/api/v1'
 
 export const DASHBOARD_URL =
   import.meta.env.VITE_DASHBOARD_URL || 'https://dashboard-v2.localoka.co.id/'

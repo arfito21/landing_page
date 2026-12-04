@@ -6,7 +6,7 @@ import { defineConfig, loadEnv } from "vite";
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "");
-  const baseUrl = env.VITE_API_BASE_URL || "http://localhost:8080/api/v1";
+  const baseUrl = env.VITE_API_BASE_URL || "http://11.1.1.5:7006/api/v1";
   let proxyTarget;
   try {
     proxyTarget = new URL(baseUrl).origin;
