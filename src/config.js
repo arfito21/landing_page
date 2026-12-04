@@ -2,17 +2,12 @@
 // KONFIGURASI APLIKASI — semua URL penting diambil dari env.
 // Lihat .env.example untuk daftar variabel yang tersedia.
 //
-//   VITE_API_BASE_URL     → base URL API landing page
+//   VITE_API_BASE_URL     → target API untuk proxy Vite saat development
 //   VITE_DASHBOARD_URL    → link dashboard principal
 //   VITE_PLAYSTORE_URL    → link Google Play Store aplikasi
 //
-// Setiap variabel punya nilai fallback (URL production saat ini)
-// supaya aplikasi tetap jalan walau .env belum dibuat.
+// Link non-API punya nilai fallback supaya aplikasi tetap jalan tanpa .env.
 // ============================================================
-
-export const API_BASE =
-  import.meta.env.VITE_API_BASE_URL ||
-  'http://11.1.1.5:7006/api/v1'
 
 export const DASHBOARD_URL =
   import.meta.env.VITE_DASHBOARD_URL || 'https://dashboard-v2.localoka.co.id/'

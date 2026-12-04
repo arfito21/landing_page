@@ -243,7 +243,7 @@ function App() {
               </li>
               <li className="help-row">
                 <span className="help-icon">🕒</span>
-                <span className="help-hours">Mon - Fri (07:30 - 16:30 WIB)</span>
+                <span className="help-hours">Mon - Fri (08:00 - 17:00 WIB)</span>
               </li>
             </ul>
 

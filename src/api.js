@@ -1,18 +1,14 @@
 // ============================================================
 // API LAYER — endpoint landing page
 //
-// Base URL diambil dari env (VITE_API_BASE_URL) via src/config.js.
-//
-// Di mode development, request memakai path relatif '/api/v1' yang
-// diteruskan Vite proxy (vite.config.js) agar bebas CORS.
-// Di mode production, memanggil URL absolut API dari env.
+// Request selalu memakai origin FE. Vite meneruskan request saat development,
+// sedangkan container production meneruskannya lewat Nginx. Dengan begitu
+// browser tidak perlu mengakses API HTTP secara cross-origin.
 //
 // Tambahkan endpoint baru di sini (categories, products, dll.).
 // ============================================================
 
-import { API_BASE } from './config'
-
-const BASE = import.meta.env.DEV ? '/api/v1' : API_BASE
+const BASE = '/api/v1'
 
 async function apiGet(path) {
   const response = await fetch(`${BASE}${path}`)

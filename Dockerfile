@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
-# LOKALOKA landing page
-FROM node:20-alpine
+# Build the static FE bundle.
+FROM node:20-alpine AS build
 
 WORKDIR /app
 
@@ -9,9 +9,20 @@ COPY package*.json ./
 
 RUN npm ci
 
-# Copy the complete project into the image.
 COPY . .
 
-EXPOSE 5173
+ARG VITE_DASHBOARD_URL
+ARG VITE_PLAYSTORE_URL
+ENV VITE_DASHBOARD_URL=${VITE_DASHBOARD_URL}
+ENV VITE_PLAYSTORE_URL=${VITE_PLAYSTORE_URL}
 
-CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0", "--port", "5173"]
+RUN npm run build
+
+# Serve the app and proxy API calls server-side, keeping browser requests same-origin.
+FROM nginx:alpine
+
+ENV API_UPSTREAM=http://11.1.1.5:7006
+COPY --from=build /app/dist /usr/share/nginx/html
+COPY nginx.conf.template /etc/nginx/templates/default.conf.template
+
+EXPOSE 5173

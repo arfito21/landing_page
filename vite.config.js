@@ -13,6 +13,13 @@ export default defineConfig(({ mode }) => {
   } catch {
     proxyTarget = baseUrl;
   }
+  const apiProxy = {
+    "/api": {
+      target: proxyTarget,
+      changeOrigin: true,
+      secure: true,
+    },
+  };
 
   return {
     plugins: [react()],
@@ -23,6 +30,7 @@ export default defineConfig(({ mode }) => {
         "localoka.id",
         "www.localoka.id",
       ],
+      proxy: apiProxy,
     },
     preview: {
       allowedHosts: [
@@ -31,15 +39,7 @@ export default defineConfig(({ mode }) => {
         "localoka.id",
         "www.localoka.id",
       ],
-    },
-    proxy: {
-      // Teruskan request API di mode dev ke server landing page,
-      // supaya tidak terkena masalah CORS.
-      "/api": {
-        target: proxyTarget,
-        changeOrigin: true,
-        secure: true,
-      },
+      proxy: apiProxy,
     },
   };
 });
