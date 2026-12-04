@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { getProducts, searchProducts } from '../api'
 import ProductCard from './ProductCard'
 
-const PER_PAGE = 100
+const PER_PAGE = 24
 const INITIAL_VISIBLE = 15
 const SEARCH_DEBOUNCE_MS = 400
 
@@ -21,6 +21,7 @@ export default function ProductSection({ query = '', onOpen, storeFilter, onClea
   // filter toko (POST /products/search dengan seller_id) dengan debounce.
   useEffect(() => {
     let cancelled = false
+    const delay = normalizedQuery || storeFilter?.id ? SEARCH_DEBOUNCE_MS : 0
     const timer = setTimeout(() => {
       setLoading(true)
       setError(false)
@@ -53,7 +54,7 @@ export default function ProductSection({ query = '', onOpen, storeFilter, onClea
         .finally(() => {
           if (!cancelled) setLoading(false)
         })
-    }, SEARCH_DEBOUNCE_MS)
+    }, delay)
 
     return () => {
       cancelled = true

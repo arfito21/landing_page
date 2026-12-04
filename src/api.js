@@ -28,7 +28,7 @@ async function apiGet(path) {
 
 // BANNER — GET /banners
 export async function getBanners() {
-  const data = await apiGet('/banners?per_page=100')
+  const data = await apiGet('/banners?per_page=10')
   return data?.data ?? []
 }
 

@@ -153,7 +153,7 @@ export default function ProductModal({ product, onClose, onVisitStore }) {
           </div>
           <div className="modal-cta">
             <a className="cta-primary" href={PLAYSTORE_URL} target="_blank" rel="noopener noreferrer">Buka di Aplikasi 📲</a>
-            <a className="cta-soft" href={DASHBOARD_URL} target="_blank" rel="noopener noreferrer">Jadi Seller 🏪</a>
+            <a className="cta-soft" href={DASHBOARD_URL} target="_blank" rel="noopener noreferrer">Buka di Principle 🏪</a>
           </div>
         </div>
       </div>

@@ -8,6 +8,8 @@ import CategorySection from './components/CategorySection'
 import ProductSection from './components/ProductSection'
 import ProductModal from './components/ProductModal'
 import SearchBar from './components/SearchBar'
+import OnboardingHero from './components/OnboardingHero'
+import './components/SiteChrome.css'
 
 function App() {
   const [selected, setSelected] = useState(null)
@@ -33,6 +35,12 @@ function App() {
 
   const closeProduct = () => {
     setSelected(null)
+  }
+
+  const exploreProducts = () => {
+    document
+      .querySelector('.product-section')
+      ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
   const visitStore = (seller) => {
@@ -68,18 +76,20 @@ function App() {
     <div className="app-shell">
 
       {/* HEADER */}
-      <header className="topbar">
-        <div className="topbar-inner">
-
-          <div className="brand-mark">
+      <header className="topbar site-header">
+        <div className="topbar-inner site-header-inner">
+          <a className="brand-mark site-brand" href="/" aria-label="Lokaloka — Beranda">
             <img className="brand-logo" src={logo} alt="Lokaloka" />
-          </div>
+          </a>
+
+          <nav className="header-links" aria-label="Navigasi utama">
+            <a href="#categories">Kategori</a>
+            <button type="button" onClick={exploreProducts}>Produk</button>
+          </nav>
 
           <SearchBar value={query} onChange={setQuery} onPickProduct={openProduct} />
 
-          <nav className="nav-actions">
-
-            {/* BUTTON MASUK */}
+          <nav className="nav-actions header-actions" aria-label="Akun">
             <div className="login-wrap" ref={loginRef}>
               <button
                 className="login"
@@ -100,7 +110,7 @@ function App() {
 
                     <span>
                       <b className="menu-title">
-                        Login sebagai Principal
+                        Login Principal
                       </b>
 
                       <small className="menu-sub">
@@ -117,7 +127,7 @@ function App() {
 
                     <span>
                       <b className="menu-title">
-                        Login sebagai Buyer
+                        Login Aplikasi
                       </b>
 
                       <small className="menu-sub">
@@ -134,6 +144,11 @@ function App() {
       </header>
 
       <main>
+
+        <OnboardingHero
+          onExplore={exploreProducts}
+          onSeller={openPrincipalDashboard}
+        />
 
         {/* BANNER CAROUSEL */}
         <section className="banner-section">
@@ -180,11 +195,26 @@ function App() {
 
       {/* FOOTER */}
       <footer className="site-footer">
+        <div className="footer-cta-wrap">
+          <div className="footer-cta">
+            <div className="footer-cta-copy">
+              <span className="footer-cta-kicker">TUMBUH BERSAMA PRODUK LOKAL</span>
+              <h2>Belanja yang dekat. Dampak yang terasa.</h2>
+              <p>Temukan karya UMKM pilihan, atau mulai bawa produkmu ke lebih banyak orang.</p>
+            </div>
+            <div className="footer-cta-actions">
+              <button className="footer-cta-primary" type="button" onClick={exploreProducts}>
+                Jelajahi produk <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
         <div className="footer-inner">
           <div className="footer-col footer-brand">
-            <div className="brand-mark">
+            <a className="brand-mark site-brand footer-site-brand" href="/" aria-label="Lokaloka — Beranda">
               <img className="brand-logo" src={logo} alt="Lokaloka" />
-            </div>
+            </a>
 
             <p className="footer-desc">
               Pasar online Indonesia untuk produk lokal berkualitas dari UMKM terbaik.
@@ -208,14 +238,14 @@ function App() {
             </div>
           </div>
 
-          <nav className="footer-col footer-links">
+          <nav className="footer-col footer-links" aria-label="Bantuan dan panduan">
             <b>Bantuan dan Panduan</b>
             <a href="#belanja">Belanja di Pasar</a>
             <a href="#privasi">Kebijakan Privasi</a>
             <a href="#syarat">Syarat dan Ketentuan</a>
           </nav>
 
-          <nav className="footer-col footer-links">
+          <nav className="footer-col footer-links" aria-label="Jelajah Lokaloka">
             <b>Jelajah Lokaloka</b>
             <a href="#brilink">Pasar BRILINK</a>
             <a href="#umkm">Pasar UMKM</a>

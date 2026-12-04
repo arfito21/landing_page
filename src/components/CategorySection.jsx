@@ -30,7 +30,7 @@ export default function CategorySection() {
 
   if (loading) {
     return (
-      <section className="section categories-section">
+      <section id="categories" className="section categories-section">
         <div className="section-title">
           <h2>Kategori Pilihan</h2>
         </div>
@@ -56,7 +56,7 @@ export default function CategorySection() {
     : categories.slice(0, INITIAL_VISIBLE)
 
   return (
-    <section className="section categories-section">
+    <section id="categories" className="section categories-section">
       <div className="section-title">
         <h2>Kategori Pilihan</h2>
 
